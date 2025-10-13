@@ -1,73 +1,140 @@
-# Welcome to your Lovable project
+# CodeLearn
 
-## Project info
+A modern, interactive web application to explore programming courses such as **JavaScript**, **React**, and **CSS**. Each course page provides personalized learning methodology suggestions, prerequisites, project ideas, and curated learning resources.
 
-**URL**: https://lovable.dev/projects/e01368d7-2597-4702-b3d5-b3adb2a3e0e9
+---
 
-## How can I edit this code?
+## 🌟 Features
 
-There are several ways of editing your application.
+- Clean and responsive UI built with **React/Next.js** and **Tailwind CSS**.
+- Individual course pages for:
+  - **JavaScript Fundamentals**
+  - **React Basics**
+  - **CSS Advanced**
+- Personalized **learning methodology suggestions**.
+- List of **prerequisites** for each course.
+- Estimated **duration** and **projects to build**.
+- Curated **external learning resources** with safe links.
+- Environment variable support via `.env` (kept private, not pushed to GitHub).
+- Easy deployment to **Vercel**.
 
-**Use Lovable**
+---
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/e01368d7-2597-4702-b3d5-b3adb2a3e0e9) and start prompting.
+## 🛠️ Technologies Used
 
-Changes made via Lovable will be committed automatically to this repo.
+- **Frontend:** React / Next.js, Tailwind CSS
+- **Routing:** React Router
+- **Version Control:** Git & GitHub
+- **Deployment:** Vercel
+- **Environment Variables:** `.env` for API keys or configs
 
-**Use your preferred IDE**
+---
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## 📁 Project Structure
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
 ```
 
-**Edit a file directly in GitHub**
+course-dashboard/
+├── public/
+├── src/
+│   ├── components/
+│   ├── pages/
+│   │   └── Course.tsx
+│   └── App.tsx
+├── .gitignore
+├── package.json
+└── README.md
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+````
 
-**Use GitHub Codespaces**
+---
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## 🚀 Getting Started
 
-## What technologies are used for this project?
+1. **Clone the repository:**
 
-This project is built with:
+```bash
+git clone https://github.com/YOUR_USERNAME/course-dashboard.git
+cd course-dashboard
+````
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+2. **Install dependencies:**
 
-## How can I deploy this project?
+```bash
+npm install
+```
 
-Simply open [Lovable](https://lovable.dev/projects/e01368d7-2597-4702-b3d5-b3adb2a3e0e9) and click on Share -> Publish.
+3. **Create a `.env` file** in the project root for any environment variables (optional):
 
-## Can I connect a custom domain to my Lovable project?
+```
+REACT_APP_API_KEY=your_api_key_here
+```
 
-Yes, you can!
+> Make sure `.env` is ignored by Git. See `.gitignore`.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+4. **Run the development server:**
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+```bash
+npm run dev      # for Next.js
+# OR
+npm start        # for Create React App
+```
+
+5. **Open in browser:**
+
+```
+http://localhost:3000   # or http://localhost:8080 if configured differently
+```
+
+---
+
+## 🌐 Deployment on Vercel
+
+1. Sign in to [Vercel](https://vercel.com/) and import the GitHub repository.
+2. Add environment variables in the **Vercel dashboard** (matching your `.env` keys).
+3. Deploy the project.
+4. Access your live site at the Vercel-provided URL.
+
+---
+
+## 📖 Available Courses
+
+| Course     | Description                                     | Duration | Projects                                                |
+| ---------- | ----------------------------------------------- | -------- | ------------------------------------------------------- |
+| JavaScript | Basics of JS: variables, loops, DOM, etc.       | 20h      | To-Do App, Calculator, Interactive Quiz                 |
+| React      | Build interactive UIs with components/hooks     | 25h      | To-Do App with React, Weather App, Simple Blog          |
+| CSS        | Advanced styling with Flexbox, Grid, Animations | 15h      | Portfolio Page, Landing Page, Responsive Navigation Bar |
+
+---
+
+## 🔒 Notes
+
+* **Do not commit `.env` files** to GitHub.
+* All external links open in a **new tab** for safety.
+* Designed for **hands-on learners** with real projects.
+
+---
+
+## ✨ Contribution
+
+1. Fork the repository
+2. Create a new branch (`git checkout -b feature/my-feature`)
+3. Commit your changes (`git commit -m "Add feature"`)
+4. Push to branch (`git push origin feature/my-feature`)
+5. Open a **Pull Request**
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License**.
+
+---
+
+**Made with ❤️ by Anjali Arya**
+
+```
+
+---
+
+

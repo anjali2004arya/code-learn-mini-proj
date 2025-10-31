@@ -28,7 +28,7 @@ interface DashboardProps {
   userProfile: UserProfile;
   onStartAssessment: () => void;
   onLogout: () => void;
-  onContinueCourse: (courseName: string) => void; // ✅ added for dynamic continue
+  onContinueCourse: (courseName: string) => void; // ✅ Fixed: only takes courseName
 }
 
 const Dashboard = ({ userProfile, onStartAssessment, onLogout, onContinueCourse }: DashboardProps) => {
@@ -83,7 +83,6 @@ const Dashboard = ({ userProfile, onStartAssessment, onLogout, onContinueCourse 
         <div className="grid lg:grid-cols-4 gap-6">
           {/* Sidebar */}
           <div className="lg:col-span-1 space-y-6">
-            {/* Profile Card */}
             <Card className="shadow-card">
               <CardHeader className="text-center">
                 <div className="w-20 h-20 bg-gradient-primary rounded-full mx-auto flex items-center justify-center mb-4">
@@ -92,25 +91,21 @@ const Dashboard = ({ userProfile, onStartAssessment, onLogout, onContinueCourse 
                 <CardTitle className="text-xl">{userProfile.name}</CardTitle>
                 <CardDescription>{userProfile.email}</CardDescription>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="text-center">
-                  <Badge 
-                    variant="secondary" 
-                    className={`mb-2 ${
-                      categoryInfo.color === 'success' ? 'bg-success text-success-foreground' :
-                      categoryInfo.color === 'warning' ? 'bg-warning text-warning-foreground' :
-                      categoryInfo.color === 'info' ? 'bg-info text-info-foreground' :
-                      'bg-secondary text-secondary-foreground'
-                    }`}
-                  >
-                    <CategoryIcon className="h-3 w-3 mr-1" />
-                    {categoryInfo.label}
-                  </Badge>
-                  <p className="text-xs text-muted-foreground">
-                    {categoryInfo.description}
-                  </p>
-                </div>
-                
+              <CardContent className="space-y-4 text-center">
+                <Badge 
+                  variant="secondary" 
+                  className={`mb-2 ${
+                    categoryInfo.color === 'success' ? 'bg-success text-success-foreground' :
+                    categoryInfo.color === 'warning' ? 'bg-warning text-warning-foreground' :
+                    categoryInfo.color === 'info' ? 'bg-info text-info-foreground' :
+                    'bg-secondary text-secondary-foreground'
+                  }`}
+                >
+                  <CategoryIcon className="h-3 w-3 mr-1" />
+                  {categoryInfo.label}
+                </Badge>
+                <p className="text-xs text-muted-foreground">{categoryInfo.description}</p>
+
                 <Button onClick={onStartAssessment} className="w-full" variant="outline">
                   <Target className="h-4 w-4 mr-2" />
                   Retake Assessment
@@ -118,23 +113,19 @@ const Dashboard = ({ userProfile, onStartAssessment, onLogout, onContinueCourse 
               </CardContent>
             </Card>
 
-            {/* Quick Stats */}
             <Card className="shadow-card">
               <CardHeader>
                 <CardTitle className="text-lg">Quick Stats</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Courses</span>
-                  <span className="font-semibold">{courses.length} Active</span>
+                <div className="flex justify-between text-sm text-muted-foreground">
+                  <span>Courses</span><span className="font-semibold">{courses.length}</span>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Lessons</span>
-                  <span className="font-semibold">{totalCompletedLessons} Completed</span>
+                <div className="flex justify-between text-sm text-muted-foreground">
+                  <span>Lessons</span><span className="font-semibold">{totalCompletedLessons}</span>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Streak</span>
-                  <span className="font-semibold">7 Days</span>
+                <div className="flex justify-between text-sm text-muted-foreground">
+                  <span>Streak</span><span className="font-semibold">7 Days</span>
                 </div>
               </CardContent>
             </Card>
@@ -142,26 +133,27 @@ const Dashboard = ({ userProfile, onStartAssessment, onLogout, onContinueCourse 
 
           {/* Main Content */}
           <div className="lg:col-span-3 space-y-6">
-            {/* Welcome Section */}
             <div className="bg-gradient-hero rounded-lg p-6">
               <h1 className="text-3xl font-bold mb-2">Welcome back, {userProfile.name}!</h1>
               <p className="text-muted-foreground mb-4">
-                Continue your coding journey. You're doing great as a {categoryInfo.label.toLowerCase()}!
+                Continue your coding journey as a {categoryInfo.label.toLowerCase()}!
               </p>
-              <Button className="bg-gradient-primary hover:opacity-90 transition-opacity" onClick={() => onContinueCourse("React Basics")}>
+              {/* ✅ Fixed: Opens JavaScript Fundamentals, only passes courseName */}
+              <Button 
+                className="bg-gradient-primary hover:opacity-90 transition-opacity"
+                onClick={() => onContinueCourse("JavaScript Fundamentals")}
+              >
                 <Play className="h-4 w-4 mr-2" />
                 Continue Learning
               </Button>
             </div>
 
-            {/* Current Courses */}
             <Card className="shadow-card">
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <BookOpen className="h-5 w-5 mr-2" />
                   Your Courses
                 </CardTitle>
-                <CardDescription>Continue where you left off</CardDescription>
               </CardHeader>
               <CardContent>
                 {loading ? (
@@ -174,13 +166,13 @@ const Dashboard = ({ userProfile, onStartAssessment, onLogout, onContinueCourse 
                       <div key={userCourse.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors">
                         <div className="flex-1">
                           <h3 className="font-semibold mb-2">{userCourse.course.title}</h3>
-                          {/* ✅ Removed lessons completed line */}
                           <Progress value={userCourse.progress} className="w-full h-2" />
                         </div>
+                        {/* ✅ Fixed: only passes courseName */}
                         <Button 
                           size="sm" 
                           className="ml-4"
-                          onClick={() => onContinueCourse(userCourse.course.title)} // ✅ makes Continue dynamic
+                          onClick={() => onContinueCourse(userCourse.course.title)}
                         >
                           Continue
                         </Button>
@@ -191,36 +183,23 @@ const Dashboard = ({ userProfile, onStartAssessment, onLogout, onContinueCourse 
               </CardContent>
             </Card>
 
-            {/* Achievements */}
             <Card className="shadow-card">
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <Trophy className="h-5 w-5 mr-2" />
                   Achievements
                 </CardTitle>
-                <CardDescription>Track your learning milestones</CardDescription>
               </CardHeader>
-              <CardContent>
-                <div className="grid md:grid-cols-2 gap-4">
-                  {achievements.map((achievement) => (
-                    <div 
-                      key={achievement.id} 
-                      className={`p-4 border rounded-lg ${
-                        achievement.earned ? 'bg-success/10 border-success/20' : 'bg-muted/50'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between mb-2">
-                        <h4 className="font-semibold">{achievement.title}</h4>
-                        {achievement.earned ? (
-                          <CheckCircle className="h-5 w-5 text-success" />
-                        ) : (
-                          <div className="h-5 w-5 border-2 border-muted-foreground rounded-full" />
-                        )}
-                      </div>
-                      <p className="text-sm text-muted-foreground">{achievement.description}</p>
+              <CardContent className="grid md:grid-cols-2 gap-4">
+                {achievements.map((a) => (
+                  <div key={a.id} className={`p-4 border rounded-lg ${a.earned ? 'bg-success/10' : 'bg-muted/50'}`}>
+                    <div className="flex justify-between mb-2">
+                      <h4 className="font-semibold">{a.title}</h4>
+                      {a.earned ? <CheckCircle className="h-5 w-5 text-success" /> : <div className="h-5 w-5 border-2 border-muted-foreground rounded-full" />}
                     </div>
-                  ))}
-                </div>
+                    <p className="text-sm text-muted-foreground">{a.description}</p>
+                  </div>
+                ))}
               </CardContent>
             </Card>
           </div>

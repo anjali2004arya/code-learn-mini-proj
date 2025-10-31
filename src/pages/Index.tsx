@@ -69,7 +69,7 @@ const Index = () => {
     }
   };
 
-  // ✅ Handle Continue button click for each course
+  // ✅ UPDATED: Pass learner type to course page
   const handleContinueCourse = (courseName: string) => {
     const routeMap: Record<string, string> = {
       "JavaScript Fundamentals": "javascript",
@@ -79,7 +79,12 @@ const Index = () => {
 
     const id = routeMap[courseName];
     if (id) {
-      navigate(`/courses/${id}`);
+      // ✅ Pass the learner type via state
+      navigate(`/courses/${id}`, {
+        state: { 
+          learnerType: userProfile.learning_category || "medium" 
+        }
+      });
     } else {
       toast({
         title: "Course not found",
@@ -120,7 +125,6 @@ const Index = () => {
           }}
           onStartAssessment={() => setCurrentView("assessment")}
           onLogout={signOut}
-          // ✅ Pass the new handler to Dashboard
           onContinueCourse={handleContinueCourse}
         />
       )}
